@@ -1,0 +1,7 @@
+.text
+.globl gesture_fixture
+gesture_fixture:
+    .byte 0x48,0x8b,0xc4,0x44,0x88,0x40,0x18
+    movq %rdx,0x10(%rax)
+    movq %rcx,0x08(%rax)
+    jmp gesture_native_fixture

@@ -1,0 +1,9 @@
+from pathlib import Path
+import json
+M=Path(__file__).resolve().parents[1];D=M/'research/star-only-0.3.5';B=M/'build/star-only-0.3.5-2976'
+p=M/'tools/package_star_only.py';t=p.read_text('utf8');t=t.replace("'resources':27,'files':", "'resources':27,'damage_multiplier':100,'files':");t=t.replace("assert len(v['checks']['flight'])==11", "assert 'delta*100' in (S/'game/damage_policy.h').read_text('utf8') and 'multiplier=100' in (S/'game/damage.cpp').read_text('utf8')\n assert len(v['checks']['flight'])==11");p.write_text(t,'utf8')
+j=json.loads((D/'DAMAGE-OBSERVED.json').read_text('utf8'));compat=json.loads((D/'COMPATIBILITY.json').read_text('utf8'));installed=[r for r in compat.get('current_asi',[]) if r['name'].lower()=='heilong2.asi'];j['installed_ASI']=installed;j['current_100x_game_verified']=False;j['user_requested_multiplier']=100
+if installed:assert installed[0]['sha256']=='f0c0371346e92301af678cfa28fcc7fe7109db0b20086285db8a81e3c326b96c'
+(D/'DAMAGE-OBSERVED.json').write_text(json.dumps(j,ensure_ascii=False,indent=2),'utf8')
+(D/'ATTACK-IDENTIFICATION.json').write_text(json.dumps({'log_attack_type_field_present':False,'existing_events_identify_character_and_numeric_HP_only':True,'native_ABI_evidence':'research/load-crash-0.3.0/NATIVE-ABI-11.json','no_proven_fireball_breath_discriminator':True,'do_not_infer_attack_type_from_amount_or_frequency':True,'required_sampling':'new 0.3.5 installed/restarted; only Deepstar fireball twice into living enemy, wait ten seconds, then only breath for two seconds into living enemy; user reports fixed sequence completion','acceptance':'both separate time windows must contain character=1000799 reason=0 after=before*100; empty or other-source window is inconclusive'},indent=2),'utf8')
+print(json.dumps({'installed_0_3_3_bound':bool(installed),'new_100x_ASI':json.loads((B/'BUILD.json').read_text('utf8'))['asi_sha256']}))

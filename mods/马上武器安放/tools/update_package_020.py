@@ -1,0 +1,10 @@
+from pathlib import Path
+m=Path('mods/马上武器安放');p=m/'tools/package.py';s=p.read_text('utf8')
+s=s.replace("candidate=json.loads((MOD/'research/compatibility/CANDIDATE-LIVE.json').read_text('utf8'))\nassert all(x['matches'] for x in candidate['checks'])", "candidate=json.loads((MOD/'research/compatibility/CANDIDATE.json').read_text('utf8'))\nassert not candidate['overlaps']\nrecord['live_limit']='No current game process. Native bytes checked offline; last loaded-mod survey PID9552, new game combination pending.'")
+s=s.replace("shutil.copyfile(MOD/'MaShangWuQiAnFang.ini',payload/'MaShangWuQiAnFang.ini')", "shutil.copyfile(MOD/'MaShangWuQiAnFang.ini',payload/'MaShangWuQiAnFang.ini')\nshutil.copytree(OUT/'Resources',payload/'Resources',dirs_exist_ok=True)")
+s=s.replace("{p.name:sha(p) for p in payload.iterdir() if p.is_file()}","{p.relative_to(payload).as_posix():sha(p) for p in payload.rglob('*') if p.is_file()}")
+s=s.replace('马自身右侧','马自身左侧').replace('RightMeters为马右侧偏移','LeftMeters为马左侧偏移').replace('保留原拔收动作，手臂动画不会重制为伸向马侧。','骑乘双手剑拔收换为克里夫原生单手剑腰间动作；下马动作不变。沿用原副武器挂点切换时机，手与剑的同步和动画衔接待验收。')
+s=s.replace('首次无旧版需要卸载；以后不要同时启用两份。','请先停用0.1.0；同时启用本包ASI与Resources，重新挂载后重启，不要同时启用两份。')
+s=s.replace('重新挂载并重启游戏；不支持运行中热卸载。','同时停用ASI及Resources，重新挂载并重启游戏；不支持运行中热卸载。')
+s=s.replace('本地逻辑、两个加载顺序、原字节、实际C++只读识别与真实样本回放已通过。','对象查找错误已修正；本地逻辑、两个加载顺序、原字节、实际C++只读识别与真实样本回放已通过。两项动画为当前构建单手剑原生资源，字节/路径完整性通过。')
+p.write_text(s,encoding='utf8')
